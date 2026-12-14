@@ -181,10 +181,6 @@ citation("theft")
 citation("theftdlc")
 ```
 
-## License
-
-`theft` is licensed under the [MIT License](LICENSE.md).
-
 ## Acknowledgements
 
 Thanks to [Joshua Moore](https://github.com/joshuabmoore) for his help with the Python side of `theft` and for developing _pyhctsa_.

@@ -265,10 +265,6 @@ and the software:
         url = {https://hendersontrent.github.io/theftdlc/},
       }
 
-## License
-
-`theft` is licensed under the [MIT License](LICENSE.md).
-
 ## Acknowledgements
 
 Thanks to [Joshua Moore](https://github.com/joshuabmoore) for his help
