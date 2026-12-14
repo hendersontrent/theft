@@ -6,7 +6,7 @@
 [![DOI](https://zenodo.org/badge/351259952.svg)](https://zenodo.org/badge/latestdoi/351259952)
 [![License:
 MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hendersontrent/theft/blob/main/LICENSE.md)
-[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue)](https://hendersontrent.github.io/theft/)  
+[![Documentation](https://img.shields.io/badge/docs-pkgdown-blue)](https://hendersontrent.github.io/theft/)\
 [![CRAN
 version](https://www.r-pkg.org/badges/version/theft)](https://cran.r-project.org/package=theft)
 [![CRAN
@@ -35,12 +35,14 @@ neuroscience dataset.
 Install the stable version from CRAN:
 
 ``` r
+
 install.packages("theft")
 ```
 
 Or install the development version from GitHub:
 
 ``` r
+
 devtools::install_github("hendersontrent/theft")
 ```
 
@@ -51,6 +53,7 @@ straight away. The Python-based sets (`kats`, `tsfresh`, `tsfel`,
 needs:
 
 ``` r
+
 library(theft)
 install_python_pkgs(venv = "theft-package", python = "/usr/local/bin/python3.10")
 init_theft("theft-package")
@@ -85,7 +88,7 @@ paper](https://arxiv.org/abs/2303.17809) for the idea):
 
 | `feature_set` | Contents |
 |----|----|
-| `"fft"` | 200 features: the squared magnitude and the angle of FFT coefficients 0 to 99 |
+| `"fft"` | 100 features: the fraction of spectral power in each of 100 equal-width frequency bands from 0 to 0.5 cycles per sample (plus each band’s phase with `fft_phase = TRUE`) |
 | `"quantiles"` | 101 quantiles |
 | `"fftquantiles"` | The union of `"fft"` and `"quantiles"` |
 | `"moments"` | The first four moments of the distribution: mean, variance, skewness, and kurtosis |
@@ -134,6 +137,7 @@ from `theftdlc`, which projects the 24-dimensional feature space into
 two dimensions using principal components analysis:
 
 ``` r
+
 library(dplyr)
 library(theft)
 library(theftdlc)
@@ -161,6 +165,7 @@ performance of *catch22* against our custom set of the first two
 moments:
 
 ``` r
+
 calculate_features(data = theft::simData, 
                    feature_set = "catch22",
                    features = list("mean" = mean, "sd" = sd)) %>%
@@ -189,6 +194,7 @@ distribution (i.e., how much better each set does than expected by
 chance):
 
 ``` r
+
 calculate_features(data = theft::simData, 
                    feature_set = "catch22",
                    features = list("mean" = mean, "sd" = sd)) %>%
@@ -295,12 +301,12 @@ with the Python side of `theft` and for developing *pyhctsa*.
   : Check for presence of NAs and non-numerics in a vector
 - [`feature_list`](https://hendersontrent.github.io/theft/reference/feature_list.md)
   : All features available in theft in tidy format
-- [`fft_features()`](https://hendersontrent.github.io/theft/reference/fft_features.md)
-  : Calculate relative spectral power in fixed frequency bands for an
-  input time-series vector
 - [`fftquantiles()`](https://hendersontrent.github.io/theft/reference/fftquantiles.md)
   : Calculate quantiles combined with relative spectral power in fixed
   frequency bands
+- [`fft_features()`](https://hendersontrent.github.io/theft/reference/fft_features.md)
+  : Calculate relative spectral power in fixed frequency bands for an
+  input time-series vector
 - [`init_theft()`](https://hendersontrent.github.io/theft/reference/init_theft.md)
   : Communicate to R the Python virtual environment containing the
   relevant libraries for calculating features

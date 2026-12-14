@@ -7,10 +7,10 @@
 process_hctsa_file(data)
 }
 \arguments{
-\item{data}{\code{string} specifying the filepath to the \code{MATLAB} file to parse}
+\item{data}{\code{string} specifying the filepath to the \code{MATLAB} file to parse. The file should hold the three variables of \code{hctsa}'s Input File Format 1: \code{timeSeriesData} (a cell array with one vector of values per time series, or a matrix with one time series per row), \code{labels} (a cell array of unique time-series labels), and \code{keywords} (a cell array of keywords for each time series)}
 }
 \value{
-an object of class \code{data.frame} in tidy format
+an object of class \code{tbl_ts} with key variables \code{id} (from \code{labels}) and \code{group} (from \code{keywords}), index \code{timepoint}, and measured variable \code{values}, ready for \code{calculate_features}
 }
 \description{
 Load in hctsa formatted MATLAB files of time series data into a tidy format ready for feature extraction

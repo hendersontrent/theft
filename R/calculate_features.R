@@ -274,6 +274,32 @@ calc_user <- function(data, features){
   return(outData)
 }
 
+#--------------
+# Key handling
+#--------------
+
+# Give a tbl_ts with no key (a single time series) an ID key of 1, keeping its index and interval
+
+add_series_id <- function(data){
+  idx_var <- tsibble::index_var(data)
+  id_name <- if("id" %in% colnames(data)) ".theft_id" else "id" # Renamed to "id" in the output
+  interval <- if(tsibble::is_regular(data)) tsibble::interval(data) else FALSE
+
+  out <- dplyr::as_tibble(data)
+  out[[id_name]] <- 1L
+
+  out <- tsibble::build_tsibble(out, key = dplyr::all_of(id_name), index = !!rlang::sym(idx_var),
+                                interval = interval)
+
+  return(out)
+}
+
+# Paste the values of several key variables into one ID per row
+
+combine_keys <- function(data, keys){
+  do.call(paste, c(unname(as.list(as.data.frame(data)[keys])), sep = "_"))
+}
+
 #------------------- Main exported calculation function ------------
 
 #' Compute features on an input time series dataset
@@ -281,8 +307,8 @@ calc_user <- function(data, features){
 #' @importFrom rlang .data :=
 #' @importFrom dplyr group_by filter ungroup bind_rows across all_of select rename %>% mutate sym
 #' @importFrom tsibble key_vars index_var
-#' @param data \code{tbl_ts} containing the time series data
-#' @param feature_set \code{character} or \code{vector} of \code{character} denoting the set of time-series features to calculate. Can be one of \code{"catch22"}, \code{"feasts"}, \code{"tsfeatures"}, \code{"tsfresh"}, \code{"tsfel"}, \code{"kats"}, \code{"hctsa"}, \code{"quantiles"}, \code{"moments"}, \code{"fftquantiles"}, and or \code{"fft"}
+#' @param data \code{tbl_ts} containing the time series data, with one numeric measured variable. Each unique combination of the key variables is a time series. The first key variable becomes the \code{id} column of the output and the second (if there is one) the \code{group} column. Any further key variables are combined with the first into \code{id} (separated by \code{"_"}) so that each time series keeps a unique \code{id}. A \code{tbl_ts} with no key is treated as a single time series with \code{id} 1. Time series containing missing or non-finite values are removed, and a warning is given for time series with implicit gaps in their time index (see \code{tsibble::has_gaps}), as their observations are treated as consecutive
+#' @param feature_set \code{character} or \code{vector} of \code{character} denoting the set of time-series features to calculate. Can be one or more of \code{"catch22"}, \code{"feasts"}, \code{"tsfeatures"}, \code{"tsfresh"}, \code{"tsfel"}, \code{"kats"}, \code{"hctsa"}, \code{"quantiles"}, \code{"moments"}, \code{"fftquantiles"}, and \code{"fft"}. Any other name is an error
 #' @param features named \code{list} containing a set of user-supplied functions to calculate on \code{data}. Each function should take a single argument which is the time series. Defaults to \code{NULL} for no manually-specified features. Each list entry must have a name as \code{calculate_features} looks for these to name the features. If you don't want to use the existing feature sets and only compute those passed to \code{features}, set \code{feature_set = NULL}
 #' @param catch24 \code{Boolean} specifying whether to compute \code{catch24} in addition to \code{catch22} if \code{catch22} is one of the feature sets selected. Defaults to \code{FALSE}
 #' @param tsfresh_cleanup \code{Boolean} specifying whether to use the in-built \code{tsfresh} relevant feature filter or not. Defaults to \code{FALSE}. The filter is supervised, so it requires a class label as the second key variable of \code{data}. As it uses the class labels of every time series, evaluating the selected features with a classifier on the same data (e.g., with \code{theftdlc::classify}) gives optimistically biased results
@@ -318,10 +344,26 @@ calculate_features <- function(data, feature_set = c("catch22", "feasts", "tsfea
 
   key_vars <- tsibble::key_vars(data)
   idx_var <- tsibble::index_var(data)
+
+  # A tbl_ts with no key holds a single time series, so give it an ID key like any other
+
+  if(length(key_vars) == 0){
+    data <- add_series_id(data)
+    key_vars <- tsibble::key_vars(data)
+  }
+
   vals_col <- colnames(data)[!colnames(data) %in% c(key_vars, idx_var)]
 
-  if(ncol(data) > length(key_vars) + length(idx_var) + 1){
+  if(length(vals_col) > 1){
     stop("Multiple measured variables detected. Please ensure there is only one measure variable in `data` outside of the `key` and `index` variables used to create the `tbl_ts` object.")
+  }
+
+  if(length(vals_col) == 0){
+    stop("No measured variable detected. Please ensure there is one measure variable in `data` outside of the `key` and `index` variables used to create the `tbl_ts` object.")
+  }
+
+  if(!is.numeric(data[[vals_col]])){
+    stop("The measured variable `", vals_col, "` must be numeric.")
   }
 
   stopifnot(n_jobs >= 0)
@@ -331,8 +373,34 @@ calculate_features <- function(data, feature_set = c("catch22", "feasts", "tsfea
   }
 
   feature_set <- tolower(feature_set) # Standardise names
+  valid_sets <- eval(formals(calculate_features)$feature_set)
+  unknown_sets <- setdiff(feature_set, valid_sets)
 
-  #--------- Filter out time series with NAs --------
+  if(length(unknown_sets) > 0){
+    stop("Unknown feature set(s): ", paste0("\"", unknown_sets, "\"", collapse = ", "),
+         ". `feature_set` can contain ", paste0("\"", valid_sets, "\"", collapse = ", "), ".")
+  }
+
+  if(length(feature_set) == 0 && is.null(features)){
+    stop("Nothing to calculate. Please specify at least one feature set in `feature_set` or supply your own functions in `features`.")
+  }
+
+  # With more than two keys, the first is combined with the third onwards into the ID (the second is the group)
+
+  if(length(key_vars) > 2){
+    id_keys <- key_vars[-2]
+    series_ids <- combine_keys(dplyr::distinct(as.data.frame(data)[id_keys]), id_keys)
+
+    if(anyDuplicated(series_ids)){
+      stop("`data` has more than two key variables, so `id` combines ", paste0("`", id_keys, "`", collapse = ", "),
+           " separated by \"_\", but this doesn't give each time series a unique ID. Please make the key values unique without relying on \"_\".")
+    }
+
+    message("`data` has more than two key variables, so `id` combines ", paste0("`", id_keys, "`", collapse = ", "),
+            " separated by \"_\" to give each time series a unique ID.")
+  }
+
+  #--------- Filter out time series with missing or non-finite values --------
 
   # A time series is a unique combination of all key variables
 
@@ -344,7 +412,7 @@ calculate_features <- function(data, feature_set = c("catch22", "feasts", "tsfea
 
   data_re <- data %>%
     dplyr::group_by(dplyr::across(dplyr::all_of(key_vars))) %>%
-    dplyr::filter(!any(is.na(.data[[vals_col]]))) %>%
+    dplyr::filter(all(is.finite(.data[[vals_col]]))) %>%
     dplyr::ungroup()
 
   ids_post <- data_re %>%
@@ -359,6 +427,18 @@ calculate_features <- function(data, feature_set = c("catch22", "feasts", "tsfea
 
   if(ids_post == 0){
     stop("No time series remaining to calculate features after removing IDs with non-real values.")
+  }
+
+  #--------- Check for implicit gaps in the time index --------
+
+  # Missing time points within a series' own time range (ragged start and end times are not gaps)
+
+  n_gappy <- sum(tsibble::has_gaps(data_re)$.gaps)
+
+  if(n_gappy > 0){
+    warning(n_gappy, ifelse(n_gappy == 1, " time series has", " time series have"),
+            " implicit gaps in the time index (missing time points), so features are calculated as if the observations were consecutive. Use `tsibble::fill_gaps()` and impute the missing values, or re-index the series by observation number if the observations are meant to be consecutive.",
+            call. = FALSE)
   }
 
   #--------- Normalise data --------
@@ -538,6 +618,10 @@ calculate_features <- function(data, feature_set = c("catch22", "feasts", "tsfea
   # Change column names to be consistent with {theftdlc} package
 
   keep_cols <- c("id", "group", "feature_set", "names", "values")
+
+  if(length(key_vars) > 2){
+    tmp_all_features[[key_vars[1]]] <- combine_keys(tmp_all_features, key_vars[-2])
+  }
 
   if(length(key_vars) > 1){
     tmp_all_features <- tmp_all_features %>%

@@ -21,9 +21,9 @@ calculate_features(
 )
 }
 \arguments{
-\item{data}{\code{tbl_ts} containing the time series data}
+\item{data}{\code{tbl_ts} containing the time series data, with one numeric measured variable. Each unique combination of the key variables is a time series. The first key variable becomes the \code{id} column of the output and the second (if there is one) the \code{group} column. Any further key variables are combined with the first into \code{id} (separated by \code{"_"}) so that each time series keeps a unique \code{id}. A \code{tbl_ts} with no key is treated as a single time series with \code{id} 1. Time series containing missing or non-finite values are removed, and a warning is given for time series with implicit gaps in their time index (see \code{tsibble::has_gaps}), as their observations are treated as consecutive}
 
-\item{feature_set}{\code{character} or \code{vector} of \code{character} denoting the set of time-series features to calculate. Can be one of \code{"catch22"}, \code{"feasts"}, \code{"tsfeatures"}, \code{"tsfresh"}, \code{"tsfel"}, \code{"kats"}, \code{"hctsa"}, \code{"quantiles"}, \code{"moments"}, \code{"fftquantiles"}, and or \code{"fft"}}
+\item{feature_set}{\code{character} or \code{vector} of \code{character} denoting the set of time-series features to calculate. Can be one or more of \code{"catch22"}, \code{"feasts"}, \code{"tsfeatures"}, \code{"tsfresh"}, \code{"tsfel"}, \code{"kats"}, \code{"hctsa"}, \code{"quantiles"}, \code{"moments"}, \code{"fftquantiles"}, and \code{"fft"}. Any other name is an error}
 
 \item{features}{named \code{list} containing a set of user-supplied functions to calculate on \code{data}. Each function should take a single argument which is the time series. Defaults to \code{NULL} for no manually-specified features. Each list entry must have a name as \code{calculate_features} looks for these to name the features. If you don't want to use the existing feature sets and only compute those passed to \code{features}, set \code{feature_set = NULL}}
 
