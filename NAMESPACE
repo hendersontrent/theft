@@ -20,57 +20,43 @@ import(dplyr)
 import(feasts)
 importFrom(R.matlab,readMat)
 importFrom(Rcatch22,catch22_all)
-importFrom(dplyr,
-  "%>%",
-  across,
-  all_of,
-  arrange,
-  bind_rows,
-  distinct,
-  everything,
-  filter,
-  group_by,
-  inner_join,
-  left_join,
-  mutate,
-  reframe,
-  rename,
-  row_number,
-  select,
-  sym,
-  ungroup
-)
-importFrom(fabletools,
-  feature_set,
-  features
-)
+importFrom(dplyr,"%>%")
+importFrom(dplyr,across)
+importFrom(dplyr,all_of)
+importFrom(dplyr,arrange)
+importFrom(dplyr,bind_rows)
+importFrom(dplyr,distinct)
+importFrom(dplyr,everything)
+importFrom(dplyr,filter)
+importFrom(dplyr,group_by)
+importFrom(dplyr,inner_join)
+importFrom(dplyr,left_join)
+importFrom(dplyr,mutate)
+importFrom(dplyr,reframe)
+importFrom(dplyr,rename)
+importFrom(dplyr,row_number)
+importFrom(dplyr,select)
+importFrom(dplyr,sym)
+importFrom(dplyr,ungroup)
+importFrom(fabletools,feature_set)
+importFrom(fabletools,features)
 importFrom(purrr,map_df)
-importFrom(reticulate,
-  import,
-  source_python,
-  use_virtualenv,
-  virtualenv_create,
-  virtualenv_install
-)
-importFrom(rlang,
-  ":=",
-  .data
-)
-importFrom(stats,
-  fft,
-  quantile,
-  ts,
-  var
-)
-importFrom(tidyr,
-  gather,
-  pivot_longer,
-  unnest_wider
-)
+importFrom(reticulate,import)
+importFrom(reticulate,source_python)
+importFrom(reticulate,use_virtualenv)
+importFrom(reticulate,virtualenv_create)
+importFrom(reticulate,virtualenv_install)
+importFrom(rlang,":=")
+importFrom(rlang,.data)
+importFrom(stats,fft)
+importFrom(stats,quantile)
+importFrom(stats,ts)
+importFrom(stats,var)
+importFrom(tidyr,gather)
+importFrom(tidyr,pivot_longer)
+importFrom(tidyr,unnest_wider)
 importFrom(tsfeatures,tsfeatures)
-importFrom(tsibble,
-  as_tsibble,
-  index_var,
-  key_vars
-)
+importFrom(tsibble,as_tsibble)
+importFrom(tsibble,index_var)
+importFrom(tsibble,key_vars)
 importFrom(utils,packageVersion)

@@ -4,10 +4,10 @@ Title: Tools for Handling Extraction of Features from Time Series
 Version: 0.9.2
 Date: 2026-12-14
 Authors@R: c(
-  person("Trent", "Henderson", email = "then6675@uni.sydney.edu.au", role = c("cre", "aut")),
+  person("Trent", "Henderson", email = "trent.henderson1@outlook.com", role = c("cre", "aut")),
   person("Annie", "Bryant", role = "ctb")
   )
-Maintainer: Trent Henderson <then6675@uni.sydney.edu.au>
+Maintainer: Trent Henderson <trent.henderson1@outlook.com>
 Description: Consolidates and calculates different sets of time-series features from multiple
     'R' and 'Python' packages including 'Rcatch22' Henderson, T. (2021) <doi:10.5281/zenodo.5546815>,
     'feasts' O'Hara-Wild, M., Hyndman, R., and Wang, E. (2021) <https://CRAN.R-project.org/package=feasts>,
@@ -47,3 +47,4 @@ Suggests:
 VignetteBuilder: knitr
 URL: https://hendersontrent.github.io/theft/
 Config/roxygen2/version: 8.1.1
+RoxygenNote: 7.3.3
