@@ -1,7 +1,6 @@
 # Introduction to theft
 
 ``` r
-
 library(theft)
 ```
 
@@ -23,7 +22,6 @@ series processes, including Gaussian noise, AR(1), ARMA(1,1), MA(1),
 noisy sinusoid, and a random walk. The dataset can be accessed via:
 
 ``` r
-
 theft::simData
 ```
 
@@ -34,7 +32,6 @@ and an `index` variable of `timepoint` which denotes time indices.
 The data follows the following structure:
 
 ``` r
-
 head(simData)
 #> # A tsibble: 6 x 4 [1]
 #> # Key:       id, process [1]
@@ -97,14 +94,12 @@ creating a new virtual environment called `"theft-package"`—you can call
 it whatever you like!):
 
 ``` r
-
 install_python_pkgs(venv = "theft-package", python = "/usr/local/bin/python3.10")
 ```
 
 You can then run the following to activate the virtual environment:
 
 ``` r
-
 init_theft("theft-package")
 ```
 
@@ -165,16 +160,15 @@ following arguments:
 Here is an example with the `catch22` set:
 
 ``` r
-
 feature_matrix <- calculate_features(data = simData, feature_set = "catch22")
 head(feature_matrix)
-#>        id group feature_set                    names      values
-#> 1 AR(1)_1 AR(1)     catch22       DN_HistogramMode_5 -0.14319571
-#> 2 AR(1)_1 AR(1)     catch22      DN_HistogramMode_10 -0.38084145
-#> 3 AR(1)_1 AR(1)     catch22                CO_f1ecac  2.10193383
-#> 4 AR(1)_1 AR(1)     catch22           CO_FirstMin_ac  5.00000000
-#> 5 AR(1)_1 AR(1)     catch22 CO_HistogramAMI_even_2_5  0.07406701
-#> 6 AR(1)_1 AR(1)     catch22            CO_trev_1_num  0.22413119
+#>        id group feature_set                                   names     values
+#> 1 AR(1)_1 AR(1)     catch22                      DN_HistogramMode_5 -0.1431967
+#> 2 AR(1)_1 AR(1)     catch22                     DN_HistogramMode_10 -0.3808419
+#> 3 AR(1)_1 AR(1)     catch22           DN_OutlierInclude_p_001_mdrmd  0.1500000
+#> 4 AR(1)_1 AR(1)     catch22           DN_OutlierInclude_n_001_mdrmd  0.0900000
+#> 5 AR(1)_1 AR(1)     catch22 CO_FirstCrossing_acf_1e_pointOfCrossing  1.1019338
+#> 6 AR(1)_1 AR(1)     catch22                          CO_FirstMin_ac  5.0000000
 ```
 
 Note that `data` must be a `tsibble::tbl_ts` object, which has specified
@@ -206,7 +200,6 @@ only calculate the features you supply to `features`, just set
 `feature_set = NULL`.
 
 ``` r
-
 feature_matrix2 <- calculate_features(data = simData, 
                                       feature_set = NULL,
                                       features = list("mean" = mean, "sd" = sd))
@@ -247,7 +240,6 @@ time series), and `keywords`. The filepath can be a local drive path or
 a URL.
 
 ``` r
-
 hctsa_data <- process_hctsa_file("path/to/INP_file.mat")
 feature_matrix3 <- calculate_features(data = hctsa_data, feature_set = "catch22")
 ```

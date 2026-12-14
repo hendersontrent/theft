@@ -1,11 +1,11 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://hendersontrent.github.io/theft/404.html</loc></url>
+<url><loc>https://hendersontrent.github.io/theft/LICENSE-text.html</loc></url>
+<url><loc>https://hendersontrent.github.io/theft/LICENSE.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/articles/index.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/articles/theft.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/authors.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/index.html</loc></url>
-<url><loc>https://hendersontrent.github.io/theft/LICENSE-text.html</loc></url>
-<url><loc>https://hendersontrent.github.io/theft/LICENSE.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/calculate_features.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/calculate_interval.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/check_vector_quality.html</loc></url>
@@ -14,14 +14,14 @@
 <url><loc>https://hendersontrent.github.io/theft/reference/demo_multi_outputs.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/demo_outputs.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/feature_list.html</loc></url>
-<url><loc>https://hendersontrent.github.io/theft/reference/fftquantiles.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/fft_features.html</loc></url>
+<url><loc>https://hendersontrent.github.io/theft/reference/fftquantiles.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/filter_duplicates.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/filter_good_features.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/find_good_features.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/fit_models.html</loc></url>
-<url><loc>https://hendersontrent.github.io/theft/reference/fit_multivariable_classifier.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/fit_multi_feature_classifier.html</loc></url>
+<url><loc>https://hendersontrent.github.io/theft/reference/fit_multivariable_classifier.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/fit_single_feature_classifier.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/fit_univariable_classifier.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/get_rescale_vals.html</loc></url>
@@ -57,8 +57,8 @@
 <url><loc>https://hendersontrent.github.io/theft/reference/process_hctsa_file.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/quantiles.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/reduce_dims.html</loc></url>
-<url><loc>https://hendersontrent.github.io/theft/reference/resampled_ttest.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/resample_data.html</loc></url>
+<url><loc>https://hendersontrent.github.io/theft/reference/resampled_ttest.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/rescale_zscore.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/robustsigmoid_scaler.html</loc></url>
 <url><loc>https://hendersontrent.github.io/theft/reference/select_k_best.html</loc></url>

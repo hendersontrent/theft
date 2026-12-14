@@ -130,10 +130,4 @@ Trent Henderson
 features <- calculate_features(data = simData,
   feature_set = "catch22")
 #> Running computations for catch22...
-#> Warning: There was 1 warning in `dplyr::reframe()`.
-#> ℹ In argument: `Rcatch22::catch22_all(values, catch24 = catch24)`.
-#> ℹ In group 1: `id = "AR(1)_1"`, `process = "AR(1)"`.
-#> Caused by warning:
-#> ! As of 0.1.14 the feature 'CO_f1ecac' returns a double instead of int
-#> This warning is displayed once per session.
 ```

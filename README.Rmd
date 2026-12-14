@@ -8,8 +8,6 @@ output: rmarkdown::github_document
 
 <p align="center">
   <a href="https://doi.org/10.32614/RJ-2025-023"><img src="https://img.shields.io/badge/paper-The%20R%20Journal%20(2025)-informational" alt="Paper"/></a>
-  <a href="https://zenodo.org/badge/latestdoi/351259952"><img src="https://zenodo.org/badge/351259952.svg" alt="DOI"/></a>
-  <a href="https://github.com/hendersontrent/theft/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"/></a>
   <a href="https://hendersontrent.github.io/theft/"><img src="https://img.shields.io/badge/docs-pkgdown-blue" alt="Documentation"/></a>
   <br>
   <a href="https://cran.r-project.org/package=theft"><img src="https://www.r-pkg.org/badges/version/theft" alt="CRAN version"/></a>
@@ -26,7 +24,7 @@ It provides access to $\approx 6000$ features from existing R and Python package
 It takes a [tsibble](https://tsibble.tidyverts.org) (a tidy temporal data frame) and returns a tidy table of feature values, ready for analysis with its companion package [`theftdlc`](https://github.com/hendersontrent/theftdlc).
 
 📖 **Full documentation:** [hendersontrent.github.io/theft](https://hendersontrent.github.io/theft/), including the vignette and function reference.
-📄 **Paper:** ["Feature-Based Time-Series Analysis in R using the Theft Ecosystem"](https://journal.r-project.org/articles/RJ-2025-023/) explains the motivation and theory behind `theft` and walks through its functionality on the [Bonn EEG dataset](https://pubmed.ncbi.nlm.nih.gov/11736210/), a well-studied neuroscience dataset.
+📄 **Paper:** ["Feature-Based Time-Series Analysis in R using the Theft Ecosystem"](https://journal.r-project.org/articles/RJ-2025-023/) explains the motivation and theory behind `theft` and walks through its functionality on the [Bonn EEG dataset]( https://doi.org/10.1103/physreve.64.061907, a well-studied neuroscience dataset.
 
 ## Installation
 

@@ -13,8 +13,6 @@ series
 <p align="center">
 
 <a href="https://doi.org/10.32614/RJ-2025-023"><img src="https://img.shields.io/badge/paper-The%20R%20Journal%20(2025)-informational" alt="Paper"/></a>
-<a href="https://zenodo.org/badge/latestdoi/351259952"><img src="https://zenodo.org/badge/351259952.svg" alt="DOI"/></a>
-<a href="https://github.com/hendersontrent/theft/blob/main/LICENSE.md"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"/></a>
 <a href="https://hendersontrent.github.io/theft/"><img src="https://img.shields.io/badge/docs-pkgdown-blue" alt="Documentation"/></a>
 <br>
 <a href="https://cran.r-project.org/package=theft"><img src="https://www.r-pkg.org/badges/version/theft" alt="CRAN version"/></a>
@@ -35,8 +33,8 @@ including the vignette and function reference. 📄 **Paper:**
 [“Feature-Based Time-Series Analysis in R using the Theft
 Ecosystem”](https://journal.r-project.org/articles/RJ-2025-023/)
 explains the motivation and theory behind `theft` and walks through its
-functionality on the [Bonn EEG
-dataset](https://pubmed.ncbi.nlm.nih.gov/11736210/), a well-studied
+functionality on the \[Bonn EEG dataset\](
+<https://doi.org/10.1103/physreve.64.061907>, a well-studied
 neuroscience dataset.
 
 ## Installation
@@ -90,7 +88,7 @@ paper](https://arxiv.org/abs/2303.17809) for the idea):
 
 | `feature_set` | Contents |
 |----|----|
-| `"fft"` | 100 features: the fraction of spectral power in each of 100 equal-width frequency bands from 0 to 0.5 cycles per sample (plus each band's phase with `fft_phase = TRUE`) |
+| `"fft"` | 100 features: the fraction of spectral power in each of 100 equal-width frequency bands from 0 to 0.5 cycles per sample (plus each band’s phase with `fft_phase = TRUE`) |
 | `"quantiles"` | 101 quantiles |
 | `"fftquantiles"` | The union of `"fft"` and `"quantiles"` |
 | `"moments"` | The first four moments of the distribution: mean, variance, skewness, and kurtosis |
@@ -175,8 +173,8 @@ calculate_features(data = theft::simData,
 
            hypothesis feature_set_a feature_set_b   metric set_a_mean set_b_mean
     1 catch22 != User       catch22          User accuracy  0.7111111  0.5533333
-      t_statistic    p.value
-    1    2.230519 0.05265212
+      t_statistic     p.value
+    1    3.553786 0.006179127
 
 `classify()` and `compare_features()` come from `theftdlc`.
 
@@ -197,11 +195,11 @@ calculate_features(data = theft::simData,
 ```
 
                hypothesis feature_set   metric  set_mean null_mean t_statistic
-    1    User != own null        User accuracy 0.5533333 0.1177778    4.399344
-    2 catch22 != own null     catch22 accuracy 0.7111111 0.1466667    6.004655
+    1    User != own null        User accuracy 0.5533333 0.1177778    7.009278
+    2 catch22 != own null     catch22 accuracy 0.7111111 0.1466667    9.566947
            p.value
-    1 0.0008610084
-    2 0.0001006734
+    1 3.130162e-05
+    2 2.583044e-06
 
 See the
 [vignette](https://hendersontrent.github.io/theft/articles/theft.html)
@@ -238,7 +236,7 @@ and the software:
     To cite package 'theft' in publications use:
 
       Henderson T (2026). _theft: Tools for Handling Extraction of Features
-      from Time Series_. R package version 0.9.1,
+      from Time Series_. R package version 0.9.2,
       <https://hendersontrent.github.io/theft/>.
 
     A BibTeX entry for LaTeX users is
@@ -247,14 +245,14 @@ and the software:
         title = {theft: Tools for Handling Extraction of Features from Time Series},
         author = {Trent Henderson},
         year = {2026},
-        note = {R package version 0.9.1},
+        note = {R package version 0.9.2},
         url = {https://hendersontrent.github.io/theft/},
       }
 
     To cite package 'theftdlc' in publications use:
 
       Henderson T (2026). _theftdlc: Analyse and Interpret Time Series
-      Features_. R package version 0.2.2,
+      Features_. R package version 0.3.1,
       <https://hendersontrent.github.io/theftdlc/>.
 
     A BibTeX entry for LaTeX users is
@@ -263,7 +261,7 @@ and the software:
         title = {theftdlc: Analyse and Interpret Time Series Features},
         author = {Trent Henderson},
         year = {2026},
-        note = {R package version 0.2.2},
+        note = {R package version 0.3.1},
         url = {https://hendersontrent.github.io/theftdlc/},
       }
 
