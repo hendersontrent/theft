@@ -273,11 +273,6 @@ A BibTeX entry for LaTeX users is
   }
 ```
 
-## License
-
-`theft` is licensed under the [MIT
-License](https://hendersontrent.github.io/theft/LICENSE.md).
-
 ## Acknowledgements
 
 Thanks to [Joshua Moore](https://github.com/joshuabmoore) for his help
