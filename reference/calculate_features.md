@@ -26,14 +26,25 @@ calculate_features(
 
 - data:
 
-  `tbl_ts` containing the time series data
+  `tbl_ts` containing the time series data, with one numeric measured
+  variable. Each unique combination of the key variables is a time
+  series. The first key variable becomes the `id` column of the output
+  and the second (if there is one) the `group` column. Any further key
+  variables are combined with the first into `id` (separated by `"_"`)
+  so that each time series keeps a unique `id`. A `tbl_ts` with no key
+  is treated as a single time series with `id` 1. Time series containing
+  missing or non-finite values are removed, and a warning is given for
+  time series with implicit gaps in their time index (see
+  [`tsibble::has_gaps`](https://tsibble.tidyverts.org/reference/has_gaps.html)),
+  as their observations are treated as consecutive
 
 - feature_set:
 
   `character` or `vector` of `character` denoting the set of time-series
-  features to calculate. Can be one of `"catch22"`, `"feasts"`,
+  features to calculate. Can be one or more of `"catch22"`, `"feasts"`,
   `"tsfeatures"`, `"tsfresh"`, `"tsfel"`, `"kats"`, `"hctsa"`,
-  `"quantiles"`, `"moments"`, `"fftquantiles"`, and or `"fft"`
+  `"quantiles"`, `"moments"`, `"fftquantiles"`, and `"fft"`. Any other
+  name is an error
 
 - features:
 
