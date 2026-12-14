@@ -1,6 +1,7 @@
 # Introduction to theft
 
 ``` r
+
 library(theft)
 ```
 
@@ -22,6 +23,7 @@ series processes, including Gaussian noise, AR(1), ARMA(1,1), MA(1),
 noisy sinusoid, and a random walk. The dataset can be accessed via:
 
 ``` r
+
 theft::simData
 ```
 
@@ -32,6 +34,7 @@ and an `index` variable of `timepoint` which denotes time indices.
 The data follows the following structure:
 
 ``` r
+
 head(simData)
 #> # A tsibble: 6 x 4 [1]
 #> # Key:       id, process [1]
@@ -51,14 +54,15 @@ The core function in `theft` is `calculate_features`. You can choose
 which subset of features to calculate with the `feature_set` argument.
 The choices are currently `"catch22"`, `"feasts"`, `"tsfeatures"`,
 `"tsfresh"`, `"tsfel"`, `"kats"`, and `"hctsa"`. In addition, four
-baseline feature sets: (i) `"fft"` (a set of 200 FFT coefficients from
-0-99 for both the squared magnitude and angle components); (ii)
-`"quantiles"` (a set of 101 quantiles); (iii) `"fftquantiles"` the union
-set of FFT coefficients and quantiles; and (iv) `"moments"` (the first
-four moments of the distribution: mean, variance, skewness, and
-kurtosis) are also available for users seeking to compute simple
-baselines against which to compare the more sophisticated feature sets
-(see [this recent paper](https://arxiv.org/abs/2303.17809) for more
+baseline feature sets: (i) `"fft"` (the fraction of spectral power in
+each of 100 equal-width frequency bands from 0 to 0.5 cycles per sample,
+which is comparable across series of different lengths); (ii)
+`"quantiles"` (a set of 101 quantiles); (iii) `"fftquantiles"` (the
+union of the `"fft"` band powers and the `"quantiles"`); and (iv)
+`"moments"` (the first four moments of the distribution: mean, variance,
+skewness, and kurtosis) are also available for users seeking to compute
+simple baselines against which to compare the more sophisticated feature
+sets (see [this recent paper](https://arxiv.org/abs/2303.17809) for more
 discussion on this idea).
 
 Note that `kats`, `tsfresh`, `tsfel`, and `pyhctsa` are Python packages.
@@ -73,7 +77,8 @@ your own list of features too!
 
 Prior to using `theft` (only if you want to use the `kats`, `tsfresh`,
 `tsfel`, or `hctsa` feature sets; the R-based sets will run fine) you
-should have a working Python 3.9 installation and run the function
+should have a working Python installation (Python 3.10 or newer is
+recommended) and run the function
 `install_python_pkgs(venv, python, hctsa = FALSE)` (or with
 `hctsa = TRUE` if you want that large feature set) after first
 installing `theft`, where the `venv` argument is the name of the virtual
@@ -82,9 +87,8 @@ interpreter you want to use. Note that the filepath to the Python
 interpreter will differ depending on your operating system. For example,
 on Windows it might be a path similar to
 `"C:/Users/YourName/AppData/Local/Programs/Python/Python310/python.exe"`,
-whereas on on Linux or MacOS (which was used for this vignette) it could
-be a path similar to `"/usr/local/bin/python3.10"` or
-`"/usr/bin/python3"`.
+whereas on Linux or MacOS (which was used for this vignette) it could be
+a path similar to `"/usr/local/bin/python3.10"` or `"/usr/bin/python3"`.
 
 For example, if you wanted to install the Python libraries to the
 default virtual environment folder used by `reticulate`, you would run
@@ -93,12 +97,14 @@ creating a new virtual environment called `"theft-package"`—you can call
 it whatever you like!):
 
 ``` r
+
 install_python_pkgs(venv = "theft-package", python = "/usr/local/bin/python3.10")
 ```
 
 You can then run the following to activate the virtual environment:
 
 ``` r
+
 init_theft("theft-package")
 ```
 
@@ -123,7 +129,8 @@ following arguments:
 - `feature_set`—character or vector of characters denoting the set of
   time-series features to calculate. Can be one or more of `"catch22"`,
   `"feasts"`, `"tsfeatures"`, `"tsfresh"`, `"tsfel"`, `"kats"`,
-  `"quantiles"`, or `"moments"`
+  `"hctsa"`, `"quantiles"`, `"moments"`, `"fftquantiles"`, or `"fft"`.
+  Any other name is an error
 - `features`—a named list containing a set of user-supplied functions to
   calculate on `data`. Each function should take a single argument which
   is the time series. Defaults to `NULL` for no manually-specified
@@ -135,7 +142,9 @@ following arguments:
   to `catch22` if `catch22` is one of the feature sets selected.
   Defaults to `FALSE`
 - `tsfresh_cleanup`—Boolean specifying whether to use the in-built
-  `tsfresh` relevant feature filter or not. Defaults to `FALSE`
+  `tsfresh` relevant feature filter or not. Defaults to `FALSE`. The
+  filter is supervised, so it requires a class label as the second `key`
+  variable of `data`
 - `use_compengine`—Boolean specifying whether to use the `"compengine"`
   features in `tsfeatures`. Defaults to `FALSE` to provide immense
   computational efficiency benefits
@@ -144,14 +153,19 @@ following arguments:
 - `z_score`—Boolean specifying whether to *z*-score the time-series
   before computing features. Defaults to `FALSE`
 - `n_jobs`—integer denoting the number of parallel processes to use if
-  `"tsfresh"` or `"tsfel"` are specified in `feature_set`. Defaults to
-  `0` for no parallelisation
+  `"tsfeatures"`, `"tsfresh"`, `"tsfel"`, or `"hctsa"` are specified in
+  `feature_set`. Defaults to `0` for no parallelisation
 - `warn`—Boolean specifying whether to produce warnings from feature set
   packages. Defaults to `TRUE`
+- `fft_phase`—Boolean specifying whether the `"fft"` and
+  `"fftquantiles"` feature sets also include each frequency band’s
+  phase. Only meaningful when the series share a time origin, e.g.,
+  event-locked trials. Defaults to `FALSE`
 
 Here is an example with the `catch22` set:
 
 ``` r
+
 feature_matrix <- calculate_features(data = simData, feature_set = "catch22")
 head(feature_matrix)
 #>        id group feature_set                    names      values
@@ -164,10 +178,24 @@ head(feature_matrix)
 ```
 
 Note that `data` must be a `tsibble::tbl_ts` object, which has specified
-`key` (i.e., identifying) and `index` (i.e., time) variables. `theft`
-treats the first variable in the `key` as the ID variable and the second
-as the grouping variable (if there is one). Any other key variables will
-be ignored by `theft`.
+`key` (i.e., identifying) and `index` (i.e., time) variables, and one
+numeric measured variable. Each unique combination of the `key`
+variables is a time series. `theft` treats the first variable in the
+`key` as the ID variable and the second as the grouping variable (if
+there is one). Any further `key` variables are combined with the first
+into the ID (separated by `"_"`, e.g., `"s1_t1"`), so that each time
+series keeps a unique ID. A `tbl_ts` with no `key` is treated as a
+single time series with an ID of `1`.
+
+Time series containing missing or non-finite values are removed before
+features are calculated. `theft` also gives a warning for time series
+with implicit gaps in their time index (i.e., missing time points; see
+[`tsibble::has_gaps`](https://tsibble.tidyverts.org/reference/has_gaps.html)),
+as features are calculated as if their observations were consecutive.
+You can fill the gaps with
+[`tsibble::fill_gaps`](https://tsibble.tidyverts.org/reference/fill_gaps.html)
+and impute the missing values, or re-index the series by observation
+number if the observations are meant to be consecutive.
 
 You can also supply your own named list of functions to compute as
 time-series features. Below is an example with mean and standard
@@ -178,6 +206,7 @@ only calculate the features you supply to `features`, just set
 `feature_set = NULL`.
 
 ``` r
+
 feature_matrix2 <- calculate_features(data = simData, 
                                       feature_set = NULL,
                                       features = list("mean" = mean, "sd" = sd))
@@ -203,15 +232,25 @@ review[^1].
 As `theft` is based on the foundations laid by
 [`hctsa`](https://github.com/benfulcher/hctsa), there is also
 functionality for reading in `hctsa`-formatted Matlab files and
-automatically processing them into tidy dataframes ready for feature
+automatically processing them into a `tsibble` ready for feature
 extraction in `theft`. The `process_hctsa_file` function takes a string
 filepath to the Matlab file and does all the work for you, returning a
-dataframe with naming conventions consistent with other `theft`
-functionality. As per `hctsa` specifications for [Input File Format
+`tbl_ts` with `key` variables `id` (from `labels`) and `group` (from
+`keywords`), `index` variable `timepoint`, and measured variable
+`values`, which can be passed straight to `calculate_features`. As per
+`hctsa` specifications for [Input File Format
 1](https://time-series-features.gitbook.io/hctsa-manual/installing-and-using-hctsa/calculating/input_files#input-file-format-1-.mat-file),
 this file should have 3 variables with the following exact names:
-`timeSeriesData`, `labels`, and `keywords`. The filepath can be a local
-drive path or a URL.
+`timeSeriesData` (a cell array with one time series per cell, or a
+matrix with one time series per row), `labels` (a unique label for each
+time series), and `keywords`. The filepath can be a local drive path or
+a URL.
+
+``` r
+
+hctsa_data <- process_hctsa_file("path/to/INP_file.mat")
+feature_matrix3 <- calculate_features(data = hctsa_data, feature_set = "catch22")
+```
 
 ## Analysing, interpreting, and visualising time-series features
 

@@ -15,9 +15,10 @@ calculate_features(
   use_compengine = FALSE,
   seed = 123,
   z_score = FALSE,
-  squared = TRUE,
+  squared,
   n_jobs = 0,
-  warn = TRUE
+  warn = TRUE,
+  fft_phase = FALSE
 )
 ```
 
@@ -25,14 +26,25 @@ calculate_features(
 
 - data:
 
-  `tbl_ts` containing the time series data
+  `tbl_ts` containing the time series data, with one numeric measured
+  variable. Each unique combination of the key variables is a time
+  series. The first key variable becomes the `id` column of the output
+  and the second (if there is one) the `group` column. Any further key
+  variables are combined with the first into `id` (separated by `"_"`)
+  so that each time series keeps a unique `id`. A `tbl_ts` with no key
+  is treated as a single time series with `id` 1. Time series containing
+  missing or non-finite values are removed, and a warning is given for
+  time series with implicit gaps in their time index (see
+  [`tsibble::has_gaps`](https://tsibble.tidyverts.org/reference/has_gaps.html)),
+  as their observations are treated as consecutive
 
 - feature_set:
 
   `character` or `vector` of `character` denoting the set of time-series
-  features to calculate. Can be one of `"catch22"`, `"feasts"`,
-  `"tsfeatures"`, `"tsfresh"`, `"tsfel"`, `"kats"`, `"quantiles"`,
-  `"moments"`, `"fftquantiles"`, and or `"fft"`
+  features to calculate. Can be one or more of `"catch22"`, `"feasts"`,
+  `"tsfeatures"`, `"tsfresh"`, `"tsfel"`, `"kats"`, `"hctsa"`,
+  `"quantiles"`, `"moments"`, `"fftquantiles"`, and `"fft"`. Any other
+  name is an error
 
 - features:
 
@@ -53,7 +65,12 @@ calculate_features(
 - tsfresh_cleanup:
 
   `Boolean` specifying whether to use the in-built `tsfresh` relevant
-  feature filter or not. Defaults to `FALSE`
+  feature filter or not. Defaults to `FALSE`. The filter is supervised,
+  so it requires a class label as the second key variable of `data`. As
+  it uses the class labels of every time series, evaluating the selected
+  features with a classifier on the same data (e.g., with
+  [`theftdlc::classify`](https://hendersontrent.github.io/theftdlc/reference/classify.html))
+  gives optimistically biased results
 
 - use_compengine:
 
@@ -64,7 +81,8 @@ calculate_features(
 - seed:
 
   `integer` denoting a fixed number for R's random number generator to
-  ensure reproducibility. Defaults to `123`
+  ensure reproducibility. Defaults to `123`. The caller's random number
+  generator state is restored on exit
 
 - z_score:
 
@@ -73,9 +91,10 @@ calculate_features(
 
 - squared:
 
-  `Boolean` specifying whether to compute squared magnitude (`|X[k]|^2`)
-  for the `"fft"` and `"fftquantiles"` feature sets if specified.
-  Defaults to `TRUE`
+  Deprecated and ignored. The `"fft"` and `"fftquantiles"` feature sets
+  are now relative spectral power in fixed frequency bands (see
+  [`fft_features`](https://hendersontrent.github.io/theft/reference/fft_features.md)),
+  so there is no magnitude/squared-magnitude choice
 
 - n_jobs:
 
@@ -86,6 +105,15 @@ calculate_features(
 
   `Boolean` specifying whether to produce warnings from feature set
   packages. Defaults to `TRUE`
+
+- fft_phase:
+
+  `Boolean` specifying whether the `"fft"` and `"fftquantiles"` feature
+  sets also include each frequency band's phase, as its cosine and sine
+  (see
+  [`fft_features`](https://hendersontrent.github.io/theft/reference/fft_features.md)).
+  Only meaningful when the series share a time origin, e.g.,
+  event-locked trials. Defaults to `FALSE`
 
 ## Value
 
