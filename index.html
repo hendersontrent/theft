@@ -59,10 +59,10 @@
 </h1>
 </div>
 <p align="center">
-<a href="https://doi.org/10.32614/RJ-2025-023" class="external-link"><img src="https://img.shields.io/badge/paper-The%20R%20Journal%20(2025)-informational" alt="Paper"></a> <a href="https://zenodo.org/badge/latestdoi/351259952" class="external-link"><img src="https://zenodo.org/badge/351259952.svg" alt="DOI"></a> <a href="https://github.com/hendersontrent/theft/blob/main/LICENSE.md" class="external-link"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a> <a href="https://hendersontrent.github.io/theft/"><img src="https://img.shields.io/badge/docs-pkgdown-blue" alt="Documentation"></a> <br><a href="https://cran.r-project.org/package=theft" class="external-link"><img src="https://www.r-pkg.org/badges/version/theft" alt="CRAN version"></a> <a href="https://cran.r-project.org/package=theft" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/theft" alt="CRAN downloads"></a>
+<a href="https://doi.org/10.32614/RJ-2025-023" class="external-link"><img src="https://img.shields.io/badge/paper-The%20R%20Journal%20(2025)-informational" alt="Paper"></a> <a href="https://hendersontrent.github.io/theft/"><img src="https://img.shields.io/badge/docs-pkgdown-blue" alt="Documentation"></a> <br><a href="https://cran.r-project.org/package=theft" class="external-link"><img src="https://www.r-pkg.org/badges/version/theft" alt="CRAN version"></a> <a href="https://cran.r-project.org/package=theft" class="external-link"><img src="https://cranlogs.r-pkg.org/badges/theft" alt="CRAN downloads"></a>
 </p>
 <p><code>theft</code> is an R package that gives a single, consistent interface for extracting time-series features. It provides access to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≈</mo><mn>6000</mn></mrow><annotation encoding="application/x-tex">\approx 6000</annotation></semantics></math> features from existing R and Python packages, and lets you add your own features. It takes a <a href="https://tsibble.tidyverts.org" class="external-link">tsibble</a> (a tidy temporal data frame) and returns a tidy table of feature values, ready for analysis with its companion package <a href="https://github.com/hendersontrent/theftdlc" class="external-link"><code>theftdlc</code></a>.</p>
-<p>📖 <strong>Full documentation:</strong> <a href="https://hendersontrent.github.io/theft/">hendersontrent.github.io/theft</a>, including the vignette and function reference. 📄 <strong>Paper:</strong> <a href="https://journal.r-project.org/articles/RJ-2025-023/" class="external-link">“Feature-Based Time-Series Analysis in R using the Theft Ecosystem”</a> explains the motivation and theory behind <code>theft</code> and walks through its functionality on the <a href="https://pubmed.ncbi.nlm.nih.gov/11736210/" class="external-link">Bonn EEG dataset</a>, a well-studied neuroscience dataset.</p>
+<p>📖 <strong>Full documentation:</strong> <a href="https://hendersontrent.github.io/theft/">hendersontrent.github.io/theft</a>, including the vignette and function reference. 📄 <strong>Paper:</strong> <a href="https://journal.r-project.org/articles/RJ-2025-023/" class="external-link">“Feature-Based Time-Series Analysis in R using the Theft Ecosystem”</a> explains the motivation and theory behind <code>theft</code> and walks through its functionality on the [Bonn EEG dataset]( <a href="https://doi.org/10.1103/physreve.64.061907" class="external-link uri">https://doi.org/10.1103/physreve.64.061907</a>, a well-studied neuroscience dataset.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -207,8 +207,8 @@
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb6"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>       hypothesis feature_set_a feature_set_b   metric set_a_mean set_b_mean</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="dv">1</span> catch22 <span class="sc">!=</span> User       catch22          User accuracy  <span class="fl">0.7111111</span>  <span class="fl">0.5533333</span></span>
-<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  t_statistic    p.value</span>
-<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="dv">1</span>    <span class="fl">2.230519</span> <span class="fl">0.05265212</span></span></code></pre></div>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  t_statistic     p.value</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="dv">1</span>    <span class="fl">3.553786</span> <span class="fl">0.006179127</span></span></code></pre></div>
 <p><code>classify()</code> and <code>compare_features()</code> come from <code>theftdlc</code>.</p>
 <p>We can also see how each set performs relative to an empirical null distribution (i.e., how much better each set does than expected by chance):</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
@@ -222,11 +222,11 @@
 <span>                   hypothesis <span class="op">=</span> <span class="st">"null"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb8"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>           hypothesis feature_set   metric  set_mean null_mean t_statistic</span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="dv">1</span>    User <span class="sc">!=</span> own null        User accuracy <span class="fl">0.5533333</span> <span class="fl">0.1177778</span>    <span class="fl">4.399344</span></span>
-<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="dv">2</span> catch22 <span class="sc">!=</span> own null     catch22 accuracy <span class="fl">0.7111111</span> <span class="fl">0.1466667</span>    <span class="fl">6.004655</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="dv">1</span>    User <span class="sc">!=</span> own null        User accuracy <span class="fl">0.5533333</span> <span class="fl">0.1177778</span>    <span class="fl">7.009278</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="dv">2</span> catch22 <span class="sc">!=</span> own null     catch22 accuracy <span class="fl">0.7111111</span> <span class="fl">0.1466667</span>    <span class="fl">9.566947</span></span>
 <span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>       p.value</span>
-<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="dv">1</span> <span class="fl">0.0008610084</span></span>
-<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="dv">2</span> <span class="fl">0.0001006734</span></span></code></pre></div>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="dv">1</span> <span class="fl">3.130162e-05</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="dv">2</span> <span class="fl">2.583044e-06</span></span></code></pre></div>
 <p>See the <a href="https://hendersontrent.github.io/theft/articles/theft.html">vignette</a> for more information and the full functionality of both packages.</p>
 </div>
 <div class="section level2">
@@ -254,7 +254,7 @@
 <div class="sourceCode" id="cb10"><pre class="sourceCode R"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>To cite package <span class="st">'theft'</span> <span class="cf">in</span> publications use<span class="sc">:</span></span>
 <span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a></span>
 <span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  Henderson <span class="fu">T</span> (<span class="dv">2026</span>). _theft<span class="sc">:</span> Tools <span class="cf">for</span> Handling Extraction of Features</span>
-<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  from Time Series_. R package version <span class="dv">0</span>.<span class="fl">9.1</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  from Time Series_. R package version <span class="dv">0</span>.<span class="fl">9.2</span>,</span>
 <span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>hendersontrent.github.io<span class="sc">/</span>theft<span class="sc">/</span><span class="er">&gt;</span>.</span>
 <span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a></span>
 <span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>A BibTeX entry <span class="cf">for</span> LaTeX users is</span>
@@ -263,14 +263,14 @@
 <span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>    title <span class="ot">=</span> {theft<span class="sc">:</span> Tools <span class="cf">for</span> Handling Extraction of Features from Time Series},</span>
 <span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>    author <span class="ot">=</span> {Trent Henderson},</span>
 <span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
-<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">0</span>.<span class="fl">9.1</span>},</span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">0</span>.<span class="fl">9.2</span>},</span>
 <span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>hendersontrent.github.io<span class="sc">/</span>theft<span class="sc">/</span>},</span>
 <span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a>  }</span>
 <span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a></span>
 <span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a>To cite package <span class="st">'theftdlc'</span> <span class="cf">in</span> publications use<span class="sc">:</span></span>
 <span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a></span>
 <span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a>  Henderson <span class="fu">T</span> (<span class="dv">2026</span>). _theftdlc<span class="sc">:</span> Analyse and Interpret Time Series</span>
-<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a>  Features_. R package version <span class="dv">0</span>.<span class="fl">2.2</span>,</span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a>  Features_. R package version <span class="dv">0</span>.<span class="fl">3.1</span>,</span>
 <span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a>  <span class="sc">&lt;</span>https<span class="sc">:</span><span class="er">//</span>hendersontrent.github.io<span class="sc">/</span>theftdlc<span class="sc">/</span><span class="er">&gt;</span>.</span>
 <span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a></span>
 <span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a>A BibTeX entry <span class="cf">for</span> LaTeX users is</span>
@@ -279,7 +279,7 @@
 <span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a>    title <span class="ot">=</span> {theftdlc<span class="sc">:</span> Analyse and Interpret Time Series Features},</span>
 <span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a>    author <span class="ot">=</span> {Trent Henderson},</span>
 <span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a>    year <span class="ot">=</span> {<span class="dv">2026</span>},</span>
-<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">0</span>.<span class="fl">2.2</span>},</span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a>    note <span class="ot">=</span> {R package version <span class="dv">0</span>.<span class="fl">3.1</span>},</span>
 <span id="cb10-30"><a href="#cb10-30" tabindex="-1"></a>    url <span class="ot">=</span> {https<span class="sc">:</span><span class="er">//</span>hendersontrent.github.io<span class="sc">/</span>theftdlc<span class="sc">/</span>},</span>
 <span id="cb10-31"><a href="#cb10-31" tabindex="-1"></a>  }</span></code></pre></div>
 </div>

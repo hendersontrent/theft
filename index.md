@@ -3,9 +3,6 @@
 ![theft logo](reference/figures/logo.png)
 
 [![Paper](https://img.shields.io/badge/paper-The%20R%20Journal%20(2025)-informational)](https://doi.org/10.32614/RJ-2025-023)
-[![DOI](https://zenodo.org/badge/351259952.svg)](https://zenodo.org/badge/latestdoi/351259952)
-[![License:
-MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/hendersontrent/theft/blob/main/LICENSE.md)
 [![Documentation](https://img.shields.io/badge/docs-pkgdown-blue)](https://hendersontrent.github.io/theft/)  
 [![CRAN
 version](https://www.r-pkg.org/badges/version/theft)](https://cran.r-project.org/package=theft)
@@ -26,8 +23,8 @@ including the vignette and function reference. 📄 **Paper:**
 [“Feature-Based Time-Series Analysis in R using the Theft
 Ecosystem”](https://journal.r-project.org/articles/RJ-2025-023/)
 explains the motivation and theory behind `theft` and walks through its
-functionality on the [Bonn EEG
-dataset](https://pubmed.ncbi.nlm.nih.gov/11736210/), a well-studied
+functionality on the \[Bonn EEG dataset\](
+<https://doi.org/10.1103/physreve.64.061907>, a well-studied
 neuroscience dataset.
 
 ## Installation
@@ -178,8 +175,8 @@ calculate_features(data = theft::simData,
 ``` R
        hypothesis feature_set_a feature_set_b   metric set_a_mean set_b_mean
 1 catch22 != User       catch22          User accuracy  0.7111111  0.5533333
-  t_statistic    p.value
-1    2.230519 0.05265212
+  t_statistic     p.value
+1    3.553786 0.006179127
 ```
 
 `classify()` and `compare_features()` come from `theftdlc`.
@@ -203,11 +200,11 @@ calculate_features(data = theft::simData,
 
 ``` R
            hypothesis feature_set   metric  set_mean null_mean t_statistic
-1    User != own null        User accuracy 0.5533333 0.1177778    4.399344
-2 catch22 != own null     catch22 accuracy 0.7111111 0.1466667    6.004655
+1    User != own null        User accuracy 0.5533333 0.1177778    7.009278
+2 catch22 != own null     catch22 accuracy 0.7111111 0.1466667    9.566947
        p.value
-1 0.0008610084
-2 0.0001006734
+1 3.130162e-05
+2 2.583044e-06
 ```
 
 See the
@@ -246,7 +243,7 @@ and the software:
 To cite package 'theft' in publications use:
 
   Henderson T (2026). _theft: Tools for Handling Extraction of Features
-  from Time Series_. R package version 0.9.1,
+  from Time Series_. R package version 0.9.2,
   <https://hendersontrent.github.io/theft/>.
 
 A BibTeX entry for LaTeX users is
@@ -255,14 +252,14 @@ A BibTeX entry for LaTeX users is
     title = {theft: Tools for Handling Extraction of Features from Time Series},
     author = {Trent Henderson},
     year = {2026},
-    note = {R package version 0.9.1},
+    note = {R package version 0.9.2},
     url = {https://hendersontrent.github.io/theft/},
   }
 
 To cite package 'theftdlc' in publications use:
 
   Henderson T (2026). _theftdlc: Analyse and Interpret Time Series
-  Features_. R package version 0.2.2,
+  Features_. R package version 0.3.1,
   <https://hendersontrent.github.io/theftdlc/>.
 
 A BibTeX entry for LaTeX users is
@@ -271,7 +268,7 @@ A BibTeX entry for LaTeX users is
     title = {theftdlc: Analyse and Interpret Time Series Features},
     author = {Trent Henderson},
     year = {2026},
-    note = {R package version 0.2.2},
+    note = {R package version 0.3.1},
     url = {https://hendersontrent.github.io/theftdlc/},
   }
 ```

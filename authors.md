@@ -9,7 +9,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/hendersontrent/theft/blob/v0.9.2/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/hendersontrent/theft/blob/main/DESCRIPTION)
 
 Henderson T (2026). *theft: Tools for Handling Extraction of Features
 from Time Series*. R package version 0.9.2,
